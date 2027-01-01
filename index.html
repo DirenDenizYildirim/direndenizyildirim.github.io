@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diren Deniz Yildirim</title>
+<meta name="description" content="A book of projects by Diren Deniz Yildirim: swarms in burning worlds, a woodcut game you can play inside the page, and a workspace shared with AI agents.">
+<meta property="og:title" content="Diren Deniz Yildirim">
+<meta property="og:description" content="A book of projects. Open it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://direndenizyildirim.github.io/">
+<meta property="og:image" content="https://direndenizyildirim.github.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#CFDDE3">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="book.css">
+<script>document.documentElement.className = 'js'</script>
+</head>
+<body>
+<main id="book" aria-label="Book of projects">
+
+<section class="page cover" id="cover" data-name="Cover" data-paper="#F2C230" data-desk="#CFDDE3">
+  <div class="in">
+    <h1>Diren<br>Deniz<br>Yildirim</h1>
+    <p>Swarms in burning worlds, a game drawn in red ink, and the tools I make along the way.</p>
+    <svg class="roll" viewBox="0 0 600 190" aria-hidden="true"><path id="roll-ink" d="M-90 52C40 44 92 150 232 150S420 60 498 92 590 150 660 138" pathLength="1"/><g id="bug"><circle r="37" fill="#1B1712"/><path fill="#FBE7A6" d="M0 0L30.500 5A31 31 0 0 1 27 15.500ZM0 0L22.500 21.500A31 31 0 0 1 13.500 28ZM0 0L7.500 30A31 31 0 0 1-4 30.700ZM0 0L-10 29.400A31 31 0 0 1-20 23.700ZM0 0L-25 18.500A31 31 0 0 1-30.200 7.500Z"/><path d="M14-34C20-46 28-50 36-50M4-37C6-50 12-56 20-60" fill="none" stroke="#1B1712" stroke-width="4" stroke-linecap="round"/><circle cx="17" cy="-14" r="4.500" fill="#FBE7A6"/></g></svg>
+    <button class="open" type="button" data-go="next">Open the book</button>
+  </div>
+</section>
+
+<section class="page endpaper" data-name="Endpaper" data-paper="#E3AF20" data-skip aria-hidden="true"></section>
+
+<section class="page contents" id="contents" data-name="Contents" data-paper="#FBE7A6" data-desk="#DCC069">
+  <div class="in">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#swarm" class="f-chakra">Dynamic Env Swarm</a></li>
+      <li><a href="#roly" class="f-fell">Roly &amp; inkroll</a></li>
+      <li><a href="#blixel" class="f-press">blixel</a></li>
+      <li class="minor"><a href="#planets" class="f-orbit">Hostile Planets</a></li>
+      <li class="minor"><a href="#hive" class="f-fredoka">Hive</a></li>
+      <li class="minor"><a href="#soup" class="f-plex">soup v0</a></li>
+      <li class="minor"><a href="#minimal" class="f-jost">Minimal Swarms</a></li>
+      <li class="minor"><a href="#tuff" class="f-grotesk">tuffClaude</a></li>
+      <li class="minor"><a href="#chip8" class="f-press">CHIP-8 Rust</a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="page swarm" id="swarm" data-name="Dynamic Env Swarm" data-paper="#1D1846" data-desk="#0D0A24">
+  <div class="in">
+    <h2>Dynamic<br>Env Swarm</h2>
+    <p class="lead">A swarm of robots forages inside a fire that fights back.</p>
+    <p>Floors collapse and start new fires. Smoke hides them from the robots. It is a training world for multi-agent reinforcement learning, written in pure JAX.</p>
+    <figure>
+      <figcaption>The fire has a tipping point</figcaption>
+      <svg id="curve" viewBox="0 0 560 250" role="img" aria-label="Share of fires that reach the edge of the map, against the chance that fire spreads to a neighbouring cell. It climbs from 2% at 0.43 to 55% at 0.49 and 99.8% at 0.70. The critical point is 0.500."></svg>
+    </figure>
+    <a class="repo" href="https://github.com/DirenDenizYildirim/Dynamic_env_swarm">Code on GitHub</a>
+  </div>
+</section>
+
+<section class="page swarm-map" id="swarm-run" data-name="Dynamic Env Swarm, a recorded run" data-paper="#1D1846" data-desk="#0D0A24">
+  <canvas id="map" width="1024" height="1024" role="img" aria-label="Replay of one recorded run: twelve robots collect food while fire burns through the map."></canvas>
+  <div class="in">
+    <div class="player">
+      <button type="button" id="map-play" aria-label="Pause the replay">❚❚</button>
+      <input type="range" id="map-t" min="0" max="256" value="0" aria-label="Step in the run">
+      <output id="map-o">0 / 256</output>
+    </div>
+    <p id="map-note" class="note"></p>
+    <ul class="key">
+      <li style="--c:#4FE3F0" class="dot">robot</li><li style="--c:#FFD23C">food</li><li style="--c:#FF5A1F">burning</li>
+      <li style="--c:#0D0A24" class="ring">burnt</li><li style="--c:#8580DC">weak floor</li><li style="--c:#A6ABBE">smoke</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page roly" id="roly" data-name="Roly and inkroll" data-paper="#EFE4CE" data-desk="#7E6F57">
+  <div class="in">
+    <h2>Roly</h2>
+    <svg class="stroke" viewBox="0 0 300 22" aria-hidden="true"><path d="M4 13C70 3 130 21 200 12S270 8 296 10" pathLength="1"/></svg>
+    <p class="lead">A pill bug rolls through a gallery of woodcuts. You can’t steer it. You can only draw red ink in its way.</p>
+    <figure>
+      <figcaption>The ink runs short <small>metres in the tank, all 42 levels</small></figcaption>
+      <div id="ink"></div>
+      <p id="ink-note" class="note">Red levels give you less than 5 metres.</p>
+    </figure>
+    <h3>inkroll</h3>
+    <p>Roly’s rolling physics come from inkroll, my research environment in JAX. The game is checked against recordings of the original.</p>
+    <a class="repo" href="https://github.com/DirenDenizYildirim/inkroll-game">Code on GitHub</a>
+  </div>
+</section>
+
+<section class="page roly-play" id="roly-play" data-name="Play Roly" data-paper="#EFE4CE" data-desk="#7E6F57">
+  <div class="in">
+    <div class="stage" id="stage">
+      <img src="img/roly-hero.webp" alt="Roly crosses a bridge of red ink under a woodcut Starry Night" loading="lazy">
+      <button type="button" class="play" data-level="">Play Roly</button>
+    </div>
+    <div class="bar"><span>Or walk straight into a room:</span><span class="ctl"><button type="button" id="full">Full screen</button><button type="button" id="leave">Leave the game</button></span></div>
+    <ul class="rooms">
+      <li><button type="button" data-level="w1-7"><img src="img/room-vangogh.webp" alt="" loading="lazy">van Gogh</button></li>
+      <li><button type="button" data-level="w2-1"><img src="img/room-hokusai.webp" alt="" loading="lazy">Hokusai</button></li>
+      <li><button type="button" data-level="w3-3"><img src="img/room-cezanne.webp" alt="" loading="lazy">Cézanne</button></li>
+      <li><button type="button" data-level="w4-3"><img src="img/room-bruegel.webp" alt="" loading="lazy">Bruegel</button></li>
+      <li><button type="button" data-level="w5-5"><img src="img/room-turner.webp" alt="" loading="lazy">Turner</button></li>
+      <li><button type="button" data-level="w6-5"><img src="img/room-vermeer.webp" alt="" loading="lazy">Vermeer</button></li>
+    </ul>
+    <p class="note">Drag to draw. Space, right-click or a second finger to dash.</p>
+  </div>
+</section>
+
+<section class="page blixel" id="blixel" data-name="blixel" data-paper="#1E2128" data-desk="#0E1014">
+  <div class="in">
+    <h2>blixel</h2>
+    <div class="crew" aria-hidden="true"></div>
+    <p class="lead">A desktop workspace where you and a team of AI agents work on one project.</p>
+    <p>Each agent has a name, a chat, a shell and its own cursor in your editor. Blixel checks every edit and command before it happens.</p>
+    <fieldset id="themes"><legend>Pick a theme</legend></fieldset>
+    <p class="note">The picture is the design for the main screen. Milestone 1 is in progress. Tauri 2, Linux, MIT licence.</p>
+    <a class="repo" href="https://github.com/DirenDenizYildirim/Blixel">Code on GitHub</a>
+  </div>
+</section>
+
+<section class="page blixel-shot" id="blixel-screen" data-name="blixel, the main screen" data-paper="#1E2128" data-desk="#0E1014">
+  <img id="shot" src="img/blixel-slate.webp" width="1326" height="1800" loading="lazy" alt="blixel’s sidebar with three agents, and a chat in which one agent hands a task to another and asks to run a command">
+  <p class="cap">Theme: <b id="theme-name">slate</b>. Tap the picture for the next one.</p>
+</section>
+
+<section class="page planets" id="planets" data-name="Hostile Planets" data-paper="#B5402A" data-desk="#5C1D12">
+  <canvas data-scene="planets" role="img" aria-label="Illustration: robots cross a plain while three hazards drift over them"></canvas>
+  <div class="in">
+    <h2>Hostile<br>Planets</h2>
+    <p>Ground-robot swarms on planets that corrode them, jam their signals and shake the floor.</p>
+    <p>Can results from one hostile world predict another? Over 120 training runs, mostly no: what carried over came from the mission, not the planet.</p>
+    <a class="repo" href="https://github.com/DirenDenizYildirim/chaos-version-claude">Code on GitHub</a>
+  </div>
+</section>
+
+<section class="page hive" id="hive" data-name="Hive" data-paper="#F6C9D6" data-desk="#5C1D12">
+  <div class="in">
+    <h2>Hive</h2>
+    <p>A pastel file manager for Hyprland, in Rust and GTK&nbsp;4. A few operations that never fail beat many that sometimes do.</p>
+    <div id="comb" role="group" aria-label="Folder colours"></div>
+    <p class="note" id="comb-note">Fourteen folder colours. Pick one.</p>
+    <a class="repo" href="https://github.com/DirenDenizYildirim/Hive-Explorer">Code on GitHub</a>
+  </div>
+</section>
+
+<section class="page soup" id="soup" data-name="soup v0" data-paper="#DDE3D0" data-desk="#56614A">
+  <canvas data-scene="soup" role="img" aria-label="A grid of 48 byte strings running as programs and overwriting each other"></canvas>
+  <div class="in">
+    <h2>soup v0</h2>
+    <p>Bytes run as programs and overwrite each other. No fitness function. What persists, persists.</p>
+    <p class="note">Above: a toy version, live in your browser. Each row is a 64-byte program. <output id="soup-o"></output></p>
+    <a class="repo" href="https://github.com/DirenDenizYildirim/DDYRC-playground">Code on GitHub</a>
+  </div>
+</section>
+
+<section class="page minimal" id="minimal" data-name="Minimal Swarms" data-paper="#FFFFFF" data-desk="#56614A">
+  <canvas data-scene="minimal" role="img" aria-label="Twenty dots slowly gathering into a cluster"></canvas>
+  <div class="in">
+    <h2>Minimal Swarms</h2>
+    <p>Twenty robots. Each can tell only whether another is straight ahead. No memory, no arithmetic. They gather anyway.</p>
+    <p>I measure how much more they need as the world turns hostile.</p>
+    <p class="links"><button type="button" id="scatter">Scatter them</button><a class="repo" href="https://github.com/DirenDenizYildirim/Minimal">Code on GitHub</a></p>
+    <p class="note">The gathering rule is from Gauci et al., 2014, the project’s baseline.</p>
+  </div>
+</section>
+
+<section class="page tuff" id="tuff" data-name="tuffClaude" data-paper="#26313F" data-desk="#0A1512">
+  <div class="in">
+    <h2>tuffClaude</h2>
+    <p>Mods for Claude Code. The first one gives it opencode’s look: themes, a sidebar, a session timeline, and these spinners.</p>
+    <dl id="spin"></dl>
+    <p class="cmd"><code>/plugin install opencode-style --marketplace DirenDenizYildirim/tuffClaude</code></p>
+    <a class="repo" href="https://github.com/DirenDenizYildirim/tuffClaude">Code on GitHub</a>
+  </div>
+</section>
+
+<section class="page chip8" id="chip8" data-name="CHIP-8 Rust" data-paper="#0E3B2E" data-desk="#0A1512">
+  <div class="in">
+    <h2>CHIP-8<br>Rust</h2>
+    <canvas data-scene="chip8" width="64" height="32" role="img" aria-label="A 64 by 32 pixel screen with hexadecimal digits bouncing around"></canvas>
+    <p>An emulator I wrote to learn how emulators work.</p>
+    <p class="note">The whole screen is 64 by 32 pixels, this one included.</p>
+    <a class="repo" href="https://github.com/DirenDenizYildirim/Chip-8-Rust">Code on GitHub</a>
+  </div>
+</section>
+
+<section class="page cover back" id="end" data-name="Back cover" data-paper="#F2C230" data-desk="#CFDDE3">
+  <div class="in">
+    <p class="big">That’s the book so far.</p>
+    <p><a class="repo" href="https://github.com/DirenDenizYildirim">All my code on GitHub</a></p>
+    <button class="open" type="button" data-go="cover">Close the book</button>
+  </div>
+</section>
+
+</main>
+<p id="live" aria-live="polite"></p>
+<script src="book.js" defer></script>
+</body>
+</html>
